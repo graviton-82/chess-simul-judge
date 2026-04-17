@@ -1,0 +1,43 @@
+What exactly should the score mean?
+It is a Simul performance ranking
+(best for comparing players from one event against the same master)
+
+Your current design feels much closer to #1, and that is a strength. It is niche, but distinctive.
+
+I would lean into that instead of trying to make it a general chess-analysis app.
+
+My questions for you
+
+These are the questions that matter most before a rewrite:
+Do you want this to stay focused on simuls specifically, or become a general “judge a game against a stronger opponent” tool?
+Let's maintain the focus on simuls specifically.
+
+Future goal/would be nice (A general judge a game against a stronger opponent” tool.)
+
+Is the scoring formula something you want to preserve exactly, or are you open to recalibrating it using modern engine outputs?
+Yes, I do what to preserve the scoring formula exactly. If we recalibrate, the preservation can be a default.
+
+When you say “responses to the Chess Master moves,” do you want to score:
+closeness to the engine’s best move after each master move,
+
+centipawn loss on the participant’s move,
+rank among top engine moves,
+or some hybrid?
+
+How important is historical continuity?
+In other words: should the new program try to reproduce the old rankings as closely as possible?
+What should the primary input be?
+folder of PGNs
+one PGN containing many games
+manual move entry
+all three
+What should the primary output be?
+terminal table
+HTML report
+CSV/JSON for research
+desktop UI
+Do you want the tool to explain results to non-technical users, such as:
+“You lasted 28 moves”
+“Your average reply quality was strong early, then dropped after move 18”
+“You lost most points on tactical responses, not positional ones”
+Do you still have the original event data and any notes about how you judged fairness with the chess master at the time?
